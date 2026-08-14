@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tatenda Manyepa | Portfolio Interview Study Guide</title>
+<style>
+:root{
+  --bg:#0b0f14;--panel:#151b22;--panel2:#101720;--line:#2a3440;
+  --text:#f5f7fa;--muted:#bdc8d4;--blue:#58a6ff;--green:#8ef0b9;
+  --amber:#ffd36e;--red:#ff7f8a;--violet:#c3b8ff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 "Segoe UI",Arial,sans-serif}
+a{color:var(--blue)}
+.wrap{width:min(1180px,92%);margin:auto}
+.hero{padding:64px 0 44px;text-align:center}
+.kicker{display:inline-block;padding:7px 13px;border-radius:999px;background:#1e2a39;color:#bcd7ff;font-size:12px;font-weight:800}
+h1{font-size:clamp(36px,5vw,58px);line-height:1.05;margin:18px 0 12px}
+h2{font-size:clamp(26px,3vw,36px);margin:0 0 10px}
+h3{font-size:20px;margin:0 0 8px}
+p{color:var(--muted)}
+.lead{max-width:860px;margin:0 auto;color:#d6dee8;font-size:18px}
+.nav{position:sticky;top:0;z-index:9;background:rgba(11,15,20,.95);backdrop-filter:blur(10px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;gap:8px;overflow-x:auto;padding:10px 0}
+.nav a{white-space:nowrap;text-decoration:none;padding:8px 11px;border-radius:8px;background:#111820;border:1px solid #26313d;color:#c7d4e2;font-size:13px;font-weight:700}
+.section{margin:34px 0;padding:30px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#171d24,#11171e)}
+.section-intro{max-width:900px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.card{padding:18px;border:1px solid #303b48;border-radius:12px;background:var(--panel2)}
+.card p{margin:0;font-size:14px}
+.card strong{color:var(--green)}
+.badge{display:inline-block;padding:5px 9px;border-radius:999px;font-size:11px;font-weight:800;margin-bottom:8px}
+.b-blue{background:#15304d;color:#9fd0ff}.b-green{background:#14372a;color:#9cf0c4}.b-amber{background:#3c300e;color:#ffd36e}.b-violet{background:#2b2644;color:#c9c0ff}
+.script{padding:18px;border-radius:12px;background:#0e1620;border:1px solid #2b3d50;color:#e8eef5}
+.script strong{color:#fff}
+.script p{margin:0}
+details{border:1px solid #303b48;border-radius:11px;background:#111820;margin:12px 0;overflow:hidden}
+summary{cursor:pointer;padding:16px 18px;font-weight:800;list-style:none}
+summary::-webkit-details-marker{display:none}
+details .body{padding:0 18px 18px;border-top:1px solid #283341}
+.qa{padding:16px;border:1px solid #303b48;border-left:4px solid var(--blue);border-radius:10px;background:#111820;margin-top:12px}
+.qa .q{font-weight:800;color:#fff}
+.qa .a{color:#cbd5df;margin-top:6px}
+.qa .why{margin-top:8px;color:#97a7b9;font-size:13px}
+.callout{padding:16px 18px;border-radius:12px;background:#111820;border:1px solid #303b48;margin-top:18px}
+.callout strong{color:var(--amber)}
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:20px}
+.flow div{padding:14px 10px;text-align:center;border:1px solid #303b48;border-radius:10px;background:#101820;font-size:13px}
+.flow b{display:block;color:var(--blue);margin-bottom:4px}
+.table-wrap{overflow-x:auto;margin-top:20px}
+table{width:100%;border-collapse:collapse;min-width:760px}
+th,td{border:1px solid #303b48;padding:12px;vertical-align:top;text-align:left;font-size:14px}
+th{background:#1b232d;color:#fff}
+.tagline{color:var(--green);font-weight:800}
+.checklist{display:grid;gap:10px;margin-top:18px}
+.check{padding:12px 14px;background:#111820;border:1px solid #303b48;border-radius:9px}
+.check::before{content:"✓ ";color:var(--green);font-weight:900}
+.warn::before{content:"! ";color:var(--amber)}
+footer{padding:35px 0 50px;text-align:center;color:#8392a3}
+@media(max-width:900px){.grid,.grid3{grid-template-columns:1fr}.flow{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.section{padding:22px}.flow{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="hero wrap">
+  <span class="kicker">Interview Preparation</span>
+  <h1>Portfolio Study Guide</h1>
+  <p class="lead">A concise interview-ready guide to the Apex Operational Systems case study, your delivery framework, architecture choices, implementation evidence and validation plan.</p>
+</div>
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a href="#story">Your Story</a>
+    <a href="#framework">Framework</a>
+    <a href="#problem">Business Problem</a>
+    <a href="#current">Current State</a>
+    <a href="#target">Target Architecture</a>
+    <a href="#decisions">Architecture Decisions</a>
+    <a href="#evidence">POC & Evidence</a>
+    <a href="#validation">Validation</a>
+    <a href="#questions">Interview Q&A</a>
+    <a href="#depth">Technical Depth</a>
+    <a href="#revision">Revision Plan</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<section class="section" id="story">
+  <span class="badge b-green">START HERE</span>
+  <h2>Your Interview Story</h2>
+  <p class="section-intro">The strongest way to explain the portfolio is as a business-to-technology journey, not as a catalogue of AWS services.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>30-second version</h3>
+      <p>I created a fictional enterprise fulfilment case study to demonstrate how I approach solution architecture. I start with the business problem and current-state risks, translate those into architecture drivers, design an AWS-first target state, document trade-offs, and then define focused proof-of-concept and validation evidence. AI is introduced only where it improves operational investigation and knowledge access, with human review retained for high-impact decisions.</p>
+    </div>
+    <div class="card">
+      <h3>2-minute version</h3>
+      <p>The scenario models a fulfilment platform with recurring outages, manual failover, database and messaging issues, fragmented operational knowledge and reactive support. I assessed the current state, identified resilience, observability, recovery and knowledge-access gaps, then designed an AWS-first target architecture using managed services where they reduce operational burden. I selected ECS Fargate for container hosting, RDS Multi-AZ for operational data, managed messaging for lower-risk integration, CloudWatch for observability, Terraform for repeatability, and RAG with Amazon Bedrock for grounded operational guidance. I then defined platform evidence, an AI Knowledge Assistant POC, integration evidence, operational controls and whole-solution validation. The key theme is that architecture decisions are driven by requirements and trade-offs, not by technology preference.</p>
+    </div>
+  </div>
+
+  <div class="callout"><strong>Interview rule:</strong> explain the problem first, then the requirement, then the decision, then the trade-off. Avoid starting with “I used AWS because…”</div>
+</section>
+
+<section class="section" id="framework">
+  <span class="badge b-blue">YOUR METHOD</span>
+  <h2>Enterprise AI Delivery Framework</h2>
+  <div class="flow">
+    <div><b>01</b>Business Discovery & Requirements</div>
+    <div><b>02</b>Solution Architecture</div>
+    <div><b>03</b>Proof of Concept</div>
+    <div><b>04</b>Delivery</div>
+    <div><b>05</b>Adoption</div>
+    <div><b>06</b>Business Outcomes</div>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h3>Discovery</h3><p>Understand workflow, pain points, users, stakeholders, constraints, risks and measurable outcomes.</p></div>
+    <div class="card"><h3>Architecture</h3><p>Translate requirements into solution capabilities, choose the simplest viable target state, compare alternatives and document decisions.</p></div>
+    <div class="card"><h3>Proof of Concept</h3><p>Test the highest-risk assumptions with a focused implementation before committing to broad delivery.</p></div>
+    <div class="card"><h3>Delivery & Outcomes</h3><p>Define testing, deployment, rollback, observability, operating model, adoption and measurable value.</p></div>
+  </div>
+</section>
+
+<section class="section" id="problem">
+  <span class="badge b-amber">CASE STUDY</span>
+  <h2>Business Problem & Architecture Drivers</h2>
+  <div class="grid3">
+    <div class="card"><h3>Operational instability</h3><p>Recurring high-severity outages affect fulfilment continuity, robotic movement, stock allocation and order processing.</p></div>
+    <div class="card"><h3>Weak resilience</h3><p>Manual standby/failover processes and limited disaster-recovery maturity increase recovery risk.</p></div>
+    <div class="card"><h3>Reactive operations</h3><p>Problems are often identified after degradation or failure, with fragmented monitoring and evidence.</p></div>
+    <div class="card"><h3>Knowledge gaps</h3><p>Support knowledge is fragmented and troubleshooting can depend too heavily on individual experience.</p></div>
+    <div class="card"><h3>Infrastructure constraints</h3><p>Database timeouts, storage pressure, maintenance overhead and limited scalability affect peak periods.</p></div>
+    <div class="card"><h3>Change risk</h3><p>Hotfixes, restarts and manual validation create release and rollback risk.</p></div>
+  </div>
+  <div class="callout"><strong>Architecture drivers:</strong> resilience, recovery, observability, lower manual effort, security, governance, scalability, AI readiness and controlled change.</div>
+</section>
+
+<section class="section" id="current">
+  <span class="badge b-blue">AS-IS</span>
+  <h2>Current-State Architecture</h2>
+  <div class="grid">
+    <div class="card"><h3>Application Layer</h3><p>Legacy fulfilment applications support order processing, stock allocation, task management and robotic coordination.</p></div>
+    <div class="card"><h3>Database Layer</h3><p>SQL databases hold inventory, order, task and movement data while reporting workloads also depend on operational data.</p></div>
+    <div class="card"><h3>Messaging Layer</h3><p>RabbitMQ provides asynchronous communication between fulfilment services and robot-control components.</p></div>
+    <div class="card"><h3>Support Model</h3><p>Monitoring, investigation and recovery are heavily manual, with support teams searching logs, databases and queues during incidents.</p></div>
+    <div class="card"><h3>Infrastructure</h3><p>Fixed compute/storage and manual availability processes create operational overhead and scalability constraints.</p></div>
+    <div class="card"><h3>Release & Change</h3><p>Patching, service restarts, hotfixes and validation are not fully standardised or automated.</p></div>
+  </div>
+</section>
+
+<section class="section" id="target">
+  <span class="badge b-green">TO-BE</span>
+  <h2>Target Architecture</h2>
+  <p class="section-intro">AWS is the implementation platform, but the design is explained through the requirements each service supports.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Capability</th><th>Target Approach</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>Platform foundation</td><td>VPC, public/private subnets, load balancing, controlled outbound access</td><td>Secure separation, resilient entry points and controlled connectivity.</td></tr>
+        <tr><td>Application hosting</td><td>ECS Fargate</td><td>Container hosting without unnecessary host/cluster administration.</td></tr>
+        <tr><td>Operational data</td><td>RDS for SQL Server Multi-AZ</td><td>Managed resilience and reduced manual failover/administration.</td></tr>
+        <tr><td>Messaging</td><td>Amazon MQ or an appropriate event pattern</td><td>Lower-risk modernisation while preserving compatible asynchronous workflows.</td></tr>
+        <tr><td>Observability</td><td>CloudWatch, OpenSearch, SNS</td><td>Central logs, metrics, alarms, searchable evidence and proactive alerting.</td></tr>
+        <tr><td>Security & governance</td><td>IAM, KMS, Secrets Manager, CloudTrail, Config, GuardDuty, Security Hub</td><td>Least privilege, encryption, auditability and operational governance.</td></tr>
+        <tr><td>AI-assisted operations</td><td>S3 knowledge sources, Bedrock, retrieval, human validation</td><td>Grounded operational guidance without giving AI production authority.</td></tr>
+        <tr><td>Infrastructure delivery</td><td>Terraform</td><td>Repeatable, reviewable infrastructure and reduced configuration drift.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section" id="decisions">
+  <span class="badge b-violet">ADRs</span>
+  <h2>Architecture Decisions You Must Be Able to Explain</h2>
+
+  <details open><summary>1. Why ECS Fargate instead of EKS/Kubernetes?</summary><div class="body"><p><strong>Need:</strong> reliable container hosting without unnecessary platform administration.</p><p><strong>Decision:</strong> ECS Fargate.</p><p><strong>Trade-off:</strong> less low-level control and more AWS dependency than Kubernetes.</p><p><strong>Reconsider if:</strong> portability becomes a firm requirement, mature Kubernetes capability exists, or workload economics make Fargate unsuitable.</p></div></details>
+  <details><summary>2. Why RDS Multi-AZ?</summary><div class="body"><p><strong>Need:</strong> reduce manual database failover and improve availability.</p><p><strong>Decision:</strong> managed relational data with Multi-AZ resilience.</p><p><strong>Trade-off:</strong> higher managed-service dependency/cost in exchange for lower operational burden and risk.</p></div></details>
+  <details><summary>3. Why managed messaging / Amazon MQ?</summary><div class="body"><p><strong>Need:</strong> preserve reliable asynchronous workflows while lowering migration risk.</p><p><strong>Decision:</strong> introduce managed compatible messaging incrementally.</p><p><strong>Trade-off:</strong> not every integration becomes fully event-native immediately.</p></div></details>
+  <details><summary>4. Why RAG?</summary><div class="body"><p><strong>Need:</strong> answers grounded in approved operational knowledge.</p><p><strong>Decision:</strong> retrieval-augmented generation.</p><p><strong>Trade-off:</strong> extra ingestion, retrieval, evaluation and governance complexity.</p></div></details>
+  <details><summary>5. Why Amazon Bedrock?</summary><div class="body"><p><strong>Need:</strong> governed foundation-model access without operating model infrastructure.</p><p><strong>Decision:</strong> managed model access through Bedrock.</p><p><strong>Trade-off:</strong> platform dependency and ongoing model/cost evaluation.</p></div></details>
+  <details><summary>6. Why CloudWatch?</summary><div class="body"><p><strong>Need:</strong> move from reactive support to measurable operations.</p><p><strong>Decision:</strong> use CloudWatch as the baseline for logs, metrics, dashboards and alarms.</p><p><strong>Trade-off:</strong> AWS coupling and the need for careful alert design to avoid noise.</p></div></details>
+  <details><summary>7. Why Terraform?</summary><div class="body"><p><strong>Need:</strong> repeatable, reviewable infrastructure changes.</p><p><strong>Decision:</strong> Infrastructure as Code using Terraform.</p><p><strong>Trade-off:</strong> state management and delivery discipline must themselves be governed.</p></div></details>
+  <details><summary>8. Why human review?</summary><div class="body"><p><strong>Need:</strong> use AI safely in operational workflows.</p><p><strong>Decision:</strong> AI supports investigation and recommendations; people remain accountable for high-impact actions.</p><p><strong>Trade-off:</strong> less automation, but stronger safety, explainability and accountability.</p></div></details>
+</section>
+
+<section class="section" id="evidence">
+  <span class="badge b-amber">BUILD STATUS</span>
+  <h2>Proof of Concept & Delivery Evidence</h2>
+
+  <div class="grid">
+    <div class="card"><span class="badge b-amber">Building</span><h3>Platform Evidence</h3><p>VPC/subnets, ECS Fargate, RDS pattern, IAM controls, Multi-AZ design and repeatable Terraform deployment.</p></div>
+    <div class="card"><span class="badge b-amber">Priority</span><h3>AI Knowledge Assistant</h3><p>Governed documents, ingestion, semantic retrieval, grounded responses, citations, simple UI, feedback capture and human validation.</p></div>
+    <div class="card"><span class="badge b-blue">Planned</span><h3>Integration Evidence</h3><p>Dockerised service, representative operational data, API integration, managed messaging/event pattern, database access controls and failure handling.</p></div>
+    <div class="card"><span class="badge b-blue">Planned</span><h3>Operational Controls</h3><p>CloudWatch logs/alarms, SNS, IAM boundaries, secrets handling, audit evidence, recovery evidence, cost ownership and AI quality controls.</p></div>
+  </div>
+
+  <div class="callout"><strong>Do not overclaim:</strong> design work and architecture decisions are documented; platform evidence is being built; AI is the priority POC; integration, operational controls and whole-solution validation are planned.</div>
+</section>
+
+<section class="section" id="validation">
+  <span class="badge b-green">ASSURANCE</span>
+  <h2>End-to-End Validation</h2>
+  <p class="section-intro">Validation covers the entire solution, not only the AI workflow.</p>
+
+  <div class="flow">
+    <div><b>01</b>Secure entry</div>
+    <div><b>02</b>ECS service</div>
+    <div><b>03</b>RDS / messaging</div>
+    <div><b>04</b>Observability</div>
+    <div><b>05</b>AI guidance</div>
+    <div><b>06</b>Human review</div>
+  </div>
+
+  <div class="grid3">
+    <div class="card"><h3>Normal flow</h3><p>Does a representative operational request complete through the intended architecture layers?</p></div>
+    <div class="card"><h3>Messaging failure</h3><p>Is the failure detected, retained, visible and diagnosable?</p></div>
+    <div class="card"><h3>Service/dependency failure</h3><p>Are health, rollback and recovery behaviours clear?</p></div>
+    <div class="card"><h3>AI investigation</h3><p>Are retrieved sources relevant, answers grounded and citations traceable?</p></div>
+    <div class="card"><h3>Access control</h3><p>Are authorised actions allowed and inappropriate access prevented/audited?</p></div>
+    <div class="card"><h3>Recovery readiness</h3><p>Are backup, restore and rollback assumptions tested rather than assumed?</p></div>
+  </div>
+
+  <div class="callout"><strong>Rollout gate:</strong> wider rollout only follows if the solution is technically sound, secure, supportable, useful, cost-aware and accepted by stakeholders.</div>
+</section>
+
+<section class="section" id="questions">
+  <span class="badge b-blue">PRACTICE</span>
+  <h2>Interview Questions & Model Answers</h2>
+
+  <div class="qa"><div class="q">Tell me about your portfolio project.</div><div class="a">It is a fictional enterprise fulfilment modernisation case study designed to demonstrate how I move from business discovery to architecture and validation. I assessed current-state operational risks, designed an AWS-first target state, documented architecture decisions and trade-offs, and defined focused implementation evidence including platform, AI, integration and operational-control work.</div></div>
+
+  <div class="qa"><div class="q">Why did you choose AWS?</div><div class="a">AWS provides managed capabilities across networking, compute, data, messaging, observability, security, backup and generative AI. That supports the goal of improving resilience and reducing operational administration. I still treat AWS as the implementation platform, not the starting point—the architecture decisions are driven by requirements.</div></div>
+
+  <div class="qa"><div class="q">Why not Kubernetes?</div><div class="a">The immediate requirement is reliable container hosting, not Kubernetes administration. ECS Fargate satisfies that requirement with less operational complexity. I would reconsider Kubernetes if portability became a hard requirement or if the organisation had mature Kubernetes capability and a workload that justified it.</div></div>
+
+  <div class="qa"><div class="q">How does the AI Knowledge Assistant work?</div><div class="a">Approved operational documents are ingested and indexed. A user asks a question, relevant content is retrieved, and the model uses that context to generate a grounded response with source references. Feedback and human validation are included. The assistant supports decisions rather than taking high-impact operational actions.</div></div>
+
+  <div class="qa"><div class="q">How will you prove the solution works?</div><div class="a">I would validate representative normal and failure scenarios across the whole solution: secure entry, ECS service behaviour, data and messaging, observability, access control, AI retrieval, grounded guidance and human review. I would use explicit pass/fail criteria and only recommend wider rollout once technical, operational, security, cost and adoption evidence is acceptable.</div></div>
+
+  <div class="qa"><div class="q">What is actually built versus planned?</div><div class="a">The discovery, current-state analysis, target architecture and decision records are documented. Platform evidence is being built. The AI Knowledge Assistant is the priority POC. Integration Evidence and Operational Controls are planned, and End-to-End Validation defines how the whole solution would be proven before wider rollout.</div></div>
+
+  <div class="qa"><div class="q">What is your role as the architect?</div><div class="a">My role is to translate business needs into a viable technical solution. That means understanding the workflow and risks, defining requirements, evaluating options, making and documenting trade-offs, designing the target state, shaping implementation evidence and defining how success will be measured.</div></div>
+
+  <div class="qa"><div class="q">How do you handle architecture trade-offs?</div><div class="a">I avoid treating any technology as universally best. I compare options against the requirement, operational complexity, resilience, security, cost, skills and future change. I document the selected approach, the downside I am accepting and the conditions that would make me revisit the decision.</div></div>
+
+  <div class="qa"><div class="q">What are the biggest risks in the AI design?</div><div class="a">Poor source quality, incorrect responses, inappropriate information exposure and over-automation. The design mitigates these through governed knowledge, retrieval grounding, citations, role-based access, prompt/output logging, evaluation, feedback and human review.</div></div>
+
+  <div class="qa"><div class="q">How do you measure business value?</div><div class="a">For the AI workflow I would measure investigation time, time spent finding trusted information, answer usefulness, citation quality and adoption. For the wider platform I would measure availability, alert quality, recovery performance, operational effort and cost. These remain target measures until production baselines and post-implementation data exist.</div></div>
+</section>
+
+<section class="section" id="depth">
+  <span class="badge b-violet">TECHNICAL DEPTH</span>
+  <h2>How Technical Should You Be in Interviews?</h2>
+  <p class="section-intro">You should be able to explain the architecture and decisions confidently without pretending to be the implementation specialist for every service.</p>
+
+  <div class="grid">
+    <div class="card"><h3>You should know</h3><p>What each major component does, why it exists, how data/traffic moves, the security boundary, the key failure modes, the trade-offs and how you would validate it.</p></div>
+    <div class="card"><h3>You do not need to memorise</h3><p>Every AWS CLI command, every Terraform resource argument, every service quota or low-level implementation detail unless the role specifically requires it.</p></div>
+  </div>
+
+  <div class="checklist">
+    <div class="check">Explain VPC/public/private subnet purpose.</div>
+    <div class="check">Explain ECS Fargate vs EKS at a high level.</div>
+    <div class="check">Explain RDS Multi-AZ vs read/reporting separation.</div>
+    <div class="check">Explain RabbitMQ/Amazon MQ, queues, retries and DLQs conceptually.</div>
+    <div class="check">Explain CloudWatch logs, metrics, alarms and notifications.</div>
+    <div class="check">Explain IAM least privilege, secrets and encryption.</div>
+    <div class="check">Explain RAG, semantic retrieval, grounding and citations.</div>
+    <div class="check">Explain why human review remains part of the AI workflow.</div>
+    <div class="check">Explain what you would test before recommending rollout.</div>
+  </div>
+</section>
+
+<section class="section" id="revision">
+  <span class="badge b-green">REVISION</span>
+  <h2>Fast Interview Revision Plan</h2>
+  <div class="grid3">
+    <div class="card"><h3>Day 1 — Story</h3><p>Practise the 30-second and 2-minute portfolio walkthrough until they feel natural.</p></div>
+    <div class="card"><h3>Day 2 — Current → Target</h3><p>Explain each current-state problem and which target-state capability addresses it.</p></div>
+    <div class="card"><h3>Day 3 — Decisions</h3><p>Practise all eight ADRs using Need → Options → Decision → Trade-off → Reconsider.</p></div>
+    <div class="card"><h3>Day 4 — AI</h3><p>Explain RAG, Bedrock, knowledge governance, citations, evaluation and human review.</p></div>
+    <div class="card"><h3>Day 5 — Delivery</h3><p>Explain what is built, what is planned, migration sequencing and rollout gates.</p></div>
+    <div class="card"><h3>Day 6 — Mock Interview</h3><p>Answer questions aloud without looking at the guide. Use the portfolio only after you have answered.</p></div>
+  </div>
+
+  <div class="callout"><strong>Best preparation target:</strong> be able to explain every major portfolio section in plain English, then answer “why?”, “what alternative?”, “what trade-off?” and “how would you validate it?” for each one.</div>
+</section>
+
+</main>
+<footer>
+  Portfolio Interview Study Guide · Enterprise Technology & AI Solutions
+</footer>
+</body>
+</html>
